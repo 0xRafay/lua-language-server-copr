@@ -19,7 +19,7 @@ jobs:
           
           LATEST=${LATEST#v} # stripping v in v3.9.10 etc justincaseomgstop
           
-          if ! grep -q "Version:.*$LATEST" lua-language-server.spec; then
+          if [ -n "$LATEST" ] && ! grep -q "Version:.*$LATEST" lua-language-server.spec; then
 
             sed -i "s/^Version:.*/Version:        ${LATEST}/" lua-language-server.spec
           
