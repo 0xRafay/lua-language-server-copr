@@ -33,7 +33,13 @@ mkdir -p %{buildroot}%{_bindir}/
 
 cat << 'EOF' > %{buildroot}%{_bindir}/%{name}
 #!/bin/sh
-exec %{_libexecdir}/%{name}/bin/%{name} "$@"
+
+CACHE=${XDG_CACHE_HOME:-$HOME/.cache}/lua-language-server
+
+exec %{_libexecdir}/%{name}/bin/%{name} \
+    --logpath="${CACHE}/log" \
+    --metapath="${CACHE}/meta" \
+    "$@"
 
 EOF
 
