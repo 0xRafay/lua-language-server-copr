@@ -1,0 +1,31 @@
+name: Auto-Update lua-language-server
+on:
+  schedule:
+    - cron: '0 0 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check upstream release and update spec
+        run: |
+          LATEST=$(basename "$(curl -Ls -o /dev/null -w %{url_effective} https://github.com/LuaLS/lua-language-server/releases/latest)")
+          
+          LATEST=${LATEST#v} # stripping v in v3.9.10 etc justincaseomgstop
+          
+          if ! grep -q "Version:.*$LATEST" lua-language-server.spec; then
+
+            sed -i "s/^Version:.*/Version:        ${LATEST}/" lua-language-server.spec
+          
+            git config user.name "github-actions[bot]"
+            git config user.email "github-actions[bot]@https://github.com"
+            git commit -am "chore: bump to $LATEST"
+            git push
+          fi
+
