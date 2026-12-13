@@ -1,7 +1,7 @@
 %global debug_package %{nil}
 %global _missing_build_ids_terminate_build 0
 Name:           lua-language-server
-Version:        3.19.2
+Version:        3.19.4
 Release:        %autorelease
 Summary:        A language server that offers Lua language support - programmed in Lua
 
